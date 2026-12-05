@@ -13,8 +13,8 @@
 <img src="assets/section-projects.svg" width="100%" alt="Projects"/>
 
 <p align="center">
-<a href="https://github.com/simarat05/llm-guardrails"><img src="assets/project-0.svg" width="49%" alt="llm-guardrails"/></a> <a href="https://github.com/simarat05/LLMOps"><img src="assets/project-1.svg" width="49%" alt="LLMOps"/></a><br/>
-<a href="https://github.com/simarat05/graphmind-rag"><img src="assets/project-2.svg" width="49%" alt="graphmind-rag"/></a><br/>
+<a href="https://github.com/simarat05/LLMOps"><img src="assets/project-0.svg" width="49%" alt="LLMOps"/></a> <a href="https://github.com/simarat05/graphmind-rag"><img src="assets/project-1.svg" width="49%" alt="graphmind-rag"/></a><br/>
+<a href="https://github.com/simarat05/llm-guardrails"><img src="assets/project-2.svg" width="49%" alt="llm-guardrails"/></a> <a href="https://github.com/simarat05/Leetcode"><img src="assets/project-3.svg" width="49%" alt="Leetcode"/></a><br/>
 </p>
 
 <p align="center">

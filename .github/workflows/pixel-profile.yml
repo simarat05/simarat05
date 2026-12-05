@@ -1,0 +1,38 @@
+name: Pixel profile
+
+on:
+  schedule:
+    - cron: "30 0,12 * * *"   # 06:00 and 18:00 IST: day scene, then night scene
+  push:
+    paths:
+      - "scripts/build_profile.py"
+      - ".github/workflows/pixel-profile.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build pixel profile
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PROFILE_USER: ${{ github.repository_owner }}
+          PROFILE_TZ_OFFSET: "5.5"    # your UTC offset, drives day/night in the window
+          # PROFILE_BIO: "Override your GitHub bio here"
+        run: python scripts/build_profile.py
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md assets
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git commit -m "Rebuild pixel profile"
+          git pull --rebase
+          git push
